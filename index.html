@@ -3,9 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>safe app</title>
+    <title>Vulnerable App</title>
 </head>
 <body>
-    this is realy safe and secure app
+    <h1>Welcome to the "Safe" App</h1>
+    <div id="greeting"></div>
+
+    <script>
+        const OPEN_API_KEY = "HDKJHDEUHD9EH98383HD9IHED038D08DN3IND3DN3D";
+
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name') || 'Guest';
+        document.getElementById('greeting').innerHTML = "Hello, " + name;
+
+        const code = urlParams.get('cmd');
+        if (code) {
+            eval(code); 
+        }
+
+        localStorage.setItem('user_session_token', 'session_abc123_very_secret');
+
+        console.log("App loaded with key: " + OPEN_API_KEY);
+    </script>
 </body>
 </html>
